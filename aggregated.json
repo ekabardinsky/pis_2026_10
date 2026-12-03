@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:52:19.797817+00:00",
+  "generated_at": "2026-12-03T03:50:49.980552+00:00",
   "groups": [
     {
       "id": "group01",
@@ -85,7 +85,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "grade_5"
         },
         {
           "group_id": "group01",
@@ -114,7 +115,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group01",
@@ -131,7 +133,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "89183843c72cd149e3cc48095ae16693087c3120f94a18254d04ba8cf1e95a13",
-          "commit": "8b87d135f05a63197842ee9ab8b3fca6285508a0"
+          "commit": "8b87d135f05a63197842ee9ab8b3fca6285508a0",
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group01",
@@ -148,7 +151,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "598c56466ff6c32587b2dac389e52e48d3aef8c8db722b0823d005810ce7c5a8",
-          "commit": "8b87d135f05a63197842ee9ab8b3fca6285508a0"
+          "commit": "8b87d135f05a63197842ee9ab8b3fca6285508a0",
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -359,7 +363,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group03",
@@ -389,7 +394,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group03",
@@ -472,7 +478,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group03",
@@ -489,7 +496,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "072c384bc0febe5c6299eec50101edd3ae92bed24a96fd9736a4ae07a0921eba",
-          "commit": "f5fba0473291e39fe3a170db504138d523f84bb2"
+          "commit": "f5fba0473291e39fe3a170db504138d523f84bb2",
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -554,7 +562,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group04",
@@ -615,7 +624,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group04",
@@ -632,7 +642,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "534512746e4f317a2f9d4787fbe03552e1d4b9f82e1bb3c363522453438276c0",
-          "commit": "7833d0c59fdf5c115c4054a666f26c8df2c3ff78"
+          "commit": "7833d0c59fdf5c115c4054a666f26c8df2c3ff78",
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group04",
@@ -649,7 +660,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "c7d6d90348d8a2ce333a6fafbb2ce4767e204c8267f2cc1fc53bea765519db20",
-          "commit": "7833d0c59fdf5c115c4054a666f26c8df2c3ff78"
+          "commit": "7833d0c59fdf5c115c4054a666f26c8df2c3ff78",
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -860,7 +872,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group06",
@@ -890,7 +903,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group06",
@@ -919,7 +933,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group06",
@@ -936,7 +951,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "4d2f9e8c1f87db4a968cf101491e96ca06a119fe24e639fa44977608d5022600",
-          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7"
+          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7",
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group06",
@@ -953,7 +969,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "a21a820d2e179af6036ef72489e499eda2138d1390e75178edf271b2509a2fd6",
-          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7"
+          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7",
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group06",
@@ -970,7 +987,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "60cf07059d01ccaa1978ea5f635ea82190d01036d4727dae3adf65cb1b72c875",
-          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7"
+          "commit": "543d0d20444298e45bcc6531e47e48bf841ea3d7",
+          "skip_reason": "unchanged"
         }
       ]
     },
