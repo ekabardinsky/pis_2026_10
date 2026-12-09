@@ -13,5 +13,6 @@
   "submitted_at": null,
   "checked_at": null,
   "fingerprint": "4017e3672dda2b6711a1fce101d0627cc5a7affaea71127f299da205a3e54a53",
-  "commit": "48d46721b2a437d3d329a2e7e6111d1aa2a37b1b"
+  "commit": "48d46721b2a437d3d329a2e7e6111d1aa2a37b1b",
+  "skip_reason": "unchanged"
 }
