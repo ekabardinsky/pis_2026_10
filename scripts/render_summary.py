@@ -3,8 +3,8 @@
 
 Запуск: python3 scripts/render_summary.py
 Команды и сроки берутся из groups.json/labs.json, оценки — из aggregated.json.
-Автомат = среднее итоговых оценок с округлением вниз, когда оценены все
-обязательные работы. До этого показывается только текущий средний по оценённым.
+Автомат возможен, когда оценены все обязательные работы и за lab06 получено
+не менее 3. Оценка за lab06 ограничивает автомат сверху.
 """
 
 import argparse
@@ -41,9 +41,9 @@ def render_summary(groups, labs, aggregate, zone):
     updated = datetime.fromisoformat(updated).astimezone(zone).strftime("%d.%m.%Y %H:%M:%S") if updated else "—"
     lines = ["# Результаты лабораторных работ по ПИС", "",
              f"Данные проверок обновлены: {updated}. Часовой пояс: {zone.key}.", "",
-             "Автомат — среднее итоговых оценок обязательных лабораторных с округлением вниз. "
-             "Он рассчитывается после получения оценок за все обязательные работы. "
-             "Текущий средний учитывает только оценённые обязательные работы; несданные работы не считаются нулями. "
+             "Для автомата нужно получить оценки за все обязательные работы и сдать приложение (lab06) минимум на 3. "
+             "Средний балл округляется вниз. Если оценка за приложение ниже, автомат равен оценке за приложение.", "",
+             "Текущий средний учитывает только оценённые обязательные работы. Несданные работы не считаются нулями. "
              "Штрафы за просрочку уже включены в оценки. Оценки предварительные, окончательное решение принимает преподаватель.", "",
              "Чтобы узнать, что исправить, нажмите «Открыть отчёт и замечания» под оценкой или статусом лабораторной. "
              "В комментариях: «исправить» — грубые ошибки, «рекомендации» — желательные улучшения (−1 балл за каждое).", "",
@@ -53,7 +53,10 @@ def render_summary(groups, labs, aggregate, zone):
         group_results = results.get(group["id"], {})
         grades = [grade for lab in required
                   if (grade := valid_grade(group_results.get(lab["id"], {}))) is not None]
-        automatic = str(sum(grades) // len(grades)) if grades and len(grades) == len(required) else "—"
+        app_grade = valid_grade(group_results.get("lab06", {}))
+        automatic = "—"
+        if grades and len(grades) == len(required) and app_grade is not None and app_grade >= 3:
+            automatic = str(min(sum(grades) // len(grades), app_grade))
         average = f"{sum(grades) / len(grades):.2f}" if grades else "—"
         row = [cell(group["name"]), automatic, average, f"{len(grades)}/{len(required)}"]
         comments = []

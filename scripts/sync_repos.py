@@ -3,7 +3,8 @@
 
 Запуск из любой папки: python3 /path/to/pis_2026_10/scripts/sync_repos.py
 Используется полная история Git, необходимая для определения дат сдачи.
-Локальные изменения и расходящаяся история не перезаписываются.
+Перед pull удаляются незакоммиченные изменения в клонах групп.
+Локальные коммиты сохраняются, обновление выполняется только через fast-forward.
 """
 
 import json
@@ -86,11 +87,27 @@ def restore_unborn_branch(target: Path) -> None:
     run_git("-C", str(target), "checkout", "-b", default, "--track", f"origin/{default}")
 
 
+def clean_worktree(target: Path) -> None:
+    """Очищает рабочую копию группы, не перемещая ветку на другой коммит."""
+    git = ("-C", str(target))
+    if Path(run_git(*git, "rev-parse", "--show-toplevel")).resolve() != target.resolve():
+        raise RuntimeError(f"Рабочее дерево Git не совпадает с {target}")
+    tracked = run_git(*git, "status", "--porcelain", "--untracked-files=no")
+    if tracked:
+        run_git(*git, "reset", "--hard")
+    removed = run_git(*git, "clean", "-fd")
+    if tracked or removed:
+        print(f"  Очищены локальные изменения в repos/{target.name}", flush=True)
+    # Git оставляет вложенные репозитории и изменения внутри подмодулей.
+    if run_git(*git, "status", "--porcelain", "--untracked-files=normal"):
+        raise RuntimeError(f"После очистки в {target} остались локальные изменения")
+
+
 def sync_repository(group: dict) -> str:
     target = REPOS_DIR / group["id"]
     repository = group["repository"]
-    if target.is_symlink():
-        raise RuntimeError(f"{target} является символической ссылкой")
+    if REPOS_DIR.is_symlink() or target.is_symlink() or (target / ".git").is_symlink():
+        raise RuntimeError(f"Символическая ссылка в пути к клону {target}")
     if not target.exists():
         run_git("clone", "--", repository, str(target))
         restore_unborn_branch(target)
@@ -100,8 +117,7 @@ def sync_repository(group: dict) -> str:
     origin = run_git("-C", str(target), "remote", "get-url", "origin")
     if origin != repository:
         raise RuntimeError("origin отличается от groups.json; проверьте ссылку и локальный клон")
-    if run_git("-C", str(target), "status", "--porcelain"):
-        raise RuntimeError("есть локальные изменения; обновление пропущено")
+    clean_worktree(target)
     restore_unborn_branch(target)
     if not run_git("-C", str(target), "for-each-ref", "refs/remotes/origin"):
         return "обновлён (репозиторий пока пуст)"
