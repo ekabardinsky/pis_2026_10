@@ -12,7 +12,6 @@
   ],
   "submitted_at": null,
   "checked_at": null,
-  "fingerprint": "1921232c9d0fddcc7fc9fbf93deb53441bb25bb664fd1a0ec0bfad9d1eb1c6c4",
-  "commit": "5ce7157aa2f8b767bb76abce40abbc7b03c6d4cf",
-  "skip_reason": "unchanged"
+  "fingerprint": "4b54cb81b33e53c06aeeafc5176703a0a372e975b08977250e0728b1c399d276",
+  "commit": "9e928650d8845b5343ad7366f81e776858b4a7be"
 }
