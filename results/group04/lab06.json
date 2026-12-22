@@ -8,11 +8,10 @@
   "late_penalty": 0,
   "grade": null,
   "comments": [
-    "Проверка задания 6 пропущена: нет файлов результатов в solution/, report/."
+    "Проверка задания 6 пропущена: нет файлов результатов в report/."
   ],
   "submitted_at": null,
   "checked_at": null,
-  "fingerprint": "812d384b39f49424436002c98ed08a72f7fe59b959e507a434db9ff111b8d15d",
-  "commit": "80dfcfb59c83cf0b8c63f22aa7e921956fcca0fd",
-  "skip_reason": "unchanged"
+  "fingerprint": "80e44c120768e36344f2cf2f20f1682c3a2af3d2a73a70edb8dec81d7ce2753a",
+  "commit": "dcc1b4ebb9ab39b026004635240775f2f346b72f"
 }

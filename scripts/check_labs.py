@@ -29,6 +29,29 @@ DIAGRAMS = {"use_case.md", "er.md", "system_sequence.md", "class_sequence.md", "
 VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov", ".mkv", ".avi", ".m4v"}
 
 
+def video_is_long_enough(repo, oid):
+    """Return whether a committed video can be probed and is longer than 30s."""
+    with tempfile.NamedTemporaryFile(suffix=".video") as stream:
+        stream.write(git(repo, "cat-file", "blob", oid))
+        stream.flush()
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "V:0",
+                                "-show_entries", "stream=index,duration:format=duration",
+                                "-of", "json", stream.name],
+                               capture_output=True, text=True, timeout=30)
+        if probe.returncode:
+            return False
+        info = json.loads(probe.stdout)
+        if not info.get("streams"):
+            return False
+        duration = info["streams"][0].get("duration")
+        if duration in (None, "N/A"):
+            duration = info.get("format", {}).get("duration")
+        try:
+            return 30 < float(duration) < float("inf")
+        except (TypeError, ValueError):
+            return False
+
+
 class RepositoryStateError(RuntimeError):
     def __init__(self, status, message):
         super().__init__(message)
@@ -97,6 +120,12 @@ def inspect_repo(repo, lab):
 
 
 def fingerprint(group, lab, entries, submitted_at, domains, prompt, schema, model):
+    if lab["id"] != "lab06":
+        # Для каждой диаграммы учитываем только её собственный Git blob.
+        path = lab["artifacts"][0]["path"]
+        oid = next((entry["oid"] for entry in entries if entry["path"] == path
+                    and entry["kind"] == "blob" and entry["mode"] in {"100644", "100755"}), "missing")
+        return f"md:{path}:{oid}"
     value = {"repository": group["repository"], "assignment_number": group["assignment_number"],
              "lab": lab, "entries": entries, "submitted_at": submitted_at,
              "domains": domains, "prompt": prompt, "schema": schema, "model": model,
@@ -104,10 +133,20 @@ def fingerprint(group, lab, entries, submitted_at, domains, prompt, schema, mode
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def should_skip(previous, current_fingerprint, force=False):
+def should_skip(previous, current_fingerprint, force=False, *, repo=None, commit=None, lab=None):
     if force or not previous or previous.get("status") in {"error", "repository_unavailable", "empty_repository", "no_repository"}:
         return False
-    return previous.get("grade") == 5 or previous.get("fingerprint") == current_fingerprint
+    old = previous.get("fingerprint") or ""
+    if previous.get("grade") == 5 or old == current_fingerprint:
+        return True
+    # Старые отчёты содержат общий хеш. Сравниваем только файл из оценённого коммита.
+    baseline = previous.get("commit")
+    if (lab and lab["id"] != "lab06" and not old.startswith("md:") and baseline
+            and previous.get("status") in {"checked", "needs_teacher", "not_submitted"}):
+        diff = subprocess.run(["git", "-C", str(repo), "diff", "--quiet", baseline, commit,
+                               "--", lab["artifacts"][0]["path"]], capture_output=True, timeout=60)
+        return diff.returncode == 0
+    return False
 
 
 def validate_review(review):
@@ -172,7 +211,7 @@ def run_codex(repo, commit, entries, group, lab, domains, args, prompt):
             if size <= 1024:
                 is_lfs = git(repo, "cat-file", "blob", entry["oid"]).startswith(
                     b"version https://git-lfs.github.com/spec/v1")
-            if is_video and size > 0 and not is_lfs:
+            if is_video and size > 0 and not is_lfs and video_is_long_enough(repo, entry["oid"]):
                 videos.append(str(path))
             available = not is_video and not is_lfs and path.name != "AGENTS.md" and ".codex" not in path.parts
             manifest.append({**entry, "size": size, "available": available, "git_lfs_pointer": is_lfs})
@@ -218,8 +257,9 @@ def review_lab(base, group, lab, previous, domains, prompt, schema, args):
         repo = base / "repos" / group["id"]
         commit, entries, primary, submitted_at = inspect_repo(repo, lab)
         current = fingerprint(group, lab, entries, submitted_at, domains, prompt, schema, args.model)
-        if should_skip(previous, current, args.force):
+        if should_skip(previous, current, args.force, repo=repo, commit=commit, lab=lab):
             result = copy.deepcopy(previous)
+            result["fingerprint"] = current
             result["skip_reason"] = "grade_5" if previous.get("grade") == 5 else "unchanged"
             return result
         result.update(commit=commit, submitted_at=submitted_at, fingerprint=current)
@@ -244,7 +284,10 @@ def review_lab(base, group, lab, previous, domains, prompt, schema, args):
         if status == "needs_teacher":
             comments.append("Нужна оценка преподавателя: шкала для трёх и более грубых ошибок не определена.")
         if status == "not_submitted":
-            comments.append("Для сдачи обязательны и код приложения, и видеоотчёт.")
+            if not review["video_report_present"]:
+                comments.append("В report/ нужен читаемый видеофайл длительностью больше 30 секунд.")
+            if not review["application_source_present"]:
+                comments.append("В solution/ нужен исходный код приложения.")
         if penalty:
             comments.append("−1 балл: работа сдана после дедлайна.")
         result.update(status=status, base_grade=base_grade, late_penalty=penalty, grade=grade,

@@ -82,6 +82,22 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(self.calls, 2)
         self.assertNotEqual(first["fingerprint"], changed["fingerprint"])
 
+    def test_diagram_cache_migrates_only_if_its_file_is_unchanged(self):
+        self.commit()
+        legacy = {**self.check(), "fingerprint": "old-global-hash"}
+        self.commit("README.md", "Запуск приложения")
+        self.commit("er.md", "Другая диаграмма")
+        migrated = self.check(legacy)
+        self.assertEqual(migrated["skip_reason"], "unchanged")
+        self.assertTrue(migrated["fingerprint"].startswith("md:use_case.md:"))
+        self.commit("README.md", "Обновлённый запуск")
+        self.assertEqual(self.check(migrated), migrated)
+        self.assertEqual(self.calls, 1)
+        self.commit(content="Новая версия прецедентов")
+        self.check(legacy)
+        self.check(migrated)
+        self.assertEqual(self.calls, 3)
+
     def test_empty_repository_then_first_commit(self):
         empty = self.check()
         self.assertEqual(empty["status"], "empty_repository")
@@ -139,7 +155,8 @@ class CheckerTests(unittest.TestCase):
         self.assertIsNone(missing["grade"])
         self.commit("report/demo.mp4", "nonempty video fixture")
         self.answer = response(0, style=False)
-        self.assertEqual(self.check(lab=self.labs[5])["base_grade"], 4)
+        with patch.object(checker, "video_is_long_enough", return_value=True):
+            self.assertEqual(self.check(lab=self.labs[5])["base_grade"], 4)
 
     def test_lab06_skips_missing_result_directories_even_with_force(self):
         self.commit("README.md", "Описание проекта")
@@ -153,7 +170,8 @@ class CheckerTests(unittest.TestCase):
             self.assertIsNone(result["grade"])
             self.assertEqual(self.calls, 0)
         self.commit("report/demo.mp4", "video fixture")
-        self.assertEqual(self.check(lab=self.labs[5])["status"], "checked")
+        with patch.object(checker, "video_is_long_enough", return_value=True):
+            self.assertEqual(self.check(lab=self.labs[5])["status"], "checked")
         self.assertEqual(self.calls, 1)
 
     def test_codex_error_or_malformed_response_is_not_grade(self):
