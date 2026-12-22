@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:12:04.452750+00:00",
+  "generated_at": "2026-12-22T16:14:50.872302+00:00",
   "groups": [
     {
       "id": "group01",
@@ -104,7 +104,7 @@
           ],
           "submitted_at": "2026-12-22T18:56:37+05:00",
           "checked_at": "2026-12-22T16:02:24.287380+00:00",
-          "fingerprint": "3f074d014713ef17b6bd942c1614355d5beb7422f54aea6c3c2a8ff07c7ee3a1",
+          "fingerprint": "md:class_sequence.md:ebc0e8f9f251fd2af450194582f2dd24cc16cdcd",
           "commit": "38d6fe90d68ae4bc32fc227afd8747ae1b0b8bda",
           "review": {
             "status": "checked",
@@ -116,7 +116,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group01",
@@ -133,7 +134,7 @@
           ],
           "submitted_at": "2026-12-17T19:10:26+05:00",
           "checked_at": "2026-12-22T16:02:47.891368+00:00",
-          "fingerprint": "7e0451cd8a583ba81fed277e77959b709639c1a1a6aec80ffddf31a4bf611946",
+          "fingerprint": "md:classes.md:e12eb8c96eb6c9f7d885e00cb5556ba367744efc",
           "commit": "38d6fe90d68ae4bc32fc227afd8747ae1b0b8bda",
           "review": {
             "status": "checked",
@@ -145,7 +146,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group01",
@@ -181,7 +183,8 @@
             "application_source_present": true,
             "video_report_present": true,
             "code_style_consistent": true
-          }
+          },
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -380,7 +383,7 @@
           ],
           "submitted_at": "2026-12-03T13:58:02+05:00",
           "checked_at": "2026-12-22T16:04:03.802200+00:00",
-          "fingerprint": "2a9cd26607d6ad2f6ec62951f83002057aff6b34a7eea20b093816deb734aed8",
+          "fingerprint": "md:use_case.md:642ed27c417313f1c307c1d34e6c093ab1ab3834",
           "commit": "785ec4499b64785399be172430eb84c4e518b570",
           "review": {
             "status": "checked",
@@ -390,7 +393,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group03",
@@ -407,7 +411,7 @@
           ],
           "submitted_at": "2026-12-03T13:58:35+05:00",
           "checked_at": "2026-12-22T16:04:28.739312+00:00",
-          "fingerprint": "8372ce4bd18d2f31ef10f53a51ac51d803a5b37ee59928eb846508fbca80ce76",
+          "fingerprint": "md:er.md:90e94d89c968b001da58137d13b2d3da1aea9d41",
           "commit": "785ec4499b64785399be172430eb84c4e518b570",
           "review": {
             "status": "checked",
@@ -417,7 +421,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group03",
@@ -527,7 +532,8 @@
             "application_source_present": true,
             "video_report_present": true,
             "code_style_consistent": true
-          }
+          },
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -579,7 +585,7 @@
           ],
           "submitted_at": "2026-12-17T03:48:23+05:00",
           "checked_at": "2026-12-22T16:05:32.428831+00:00",
-          "fingerprint": "9bfc48234755bbda493f11c4a5fd848653ad19b7b384400eecc6e1c1d43c0d78",
+          "fingerprint": "md:er.md:5ca714b9f3ca49cf310f4341b2abd34b9813a29f",
           "commit": "dcc1b4ebb9ab39b026004635240775f2f346b72f",
           "review": {
             "status": "checked",
@@ -589,7 +595,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group04",
@@ -687,7 +694,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "80e44c120768e36344f2cf2f20f1682c3a2af3d2a73a70edb8dec81d7ce2753a",
-          "commit": "dcc1b4ebb9ab39b026004635240775f2f346b72f"
+          "commit": "dcc1b4ebb9ab39b026004635240775f2f346b72f",
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -820,7 +828,7 @@
           ],
           "submitted_at": "2026-12-17T22:06:45+05:00",
           "checked_at": "2026-12-22T16:06:03.360854+00:00",
-          "fingerprint": "90e05ff4550efbfe850f35818867d7a360829f05c43ee607689951c36a463b9e",
+          "fingerprint": "md:classes.md:c66c160a307f2afedceee568d430f406ee74a6af",
           "commit": "e89047e8bdb0c5905a2c47160fb3172446d0c45c",
           "review": {
             "status": "checked",
@@ -832,7 +840,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group05",
@@ -849,7 +858,8 @@
           "submitted_at": null,
           "checked_at": null,
           "fingerprint": "28da55b5011f9db61e7b219158f497df105b8979c452758138cc0377d5c2aaa8",
-          "commit": "e89047e8bdb0c5905a2c47160fb3172446d0c45c"
+          "commit": "e89047e8bdb0c5905a2c47160fb3172446d0c45c",
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -1032,7 +1042,8 @@
             "application_source_present": true,
             "video_report_present": true,
             "code_style_consistent": true
-          }
+          },
+          "skip_reason": "unchanged"
         }
       ]
     },
@@ -1232,7 +1243,7 @@
           ],
           "submitted_at": "2026-12-22T13:13:05+03:00",
           "checked_at": "2026-12-22T16:08:43.861185+00:00",
-          "fingerprint": "e30f7e902ec82b2fa57c383ae321d2443d9f788576242feed9c084b5d2e908d2",
+          "fingerprint": "md:use_case.md:07b9c6a2a5b9567f6e2ca5f32697efe8aacd569b",
           "commit": "f5511000e9c02d52a09fc683805dd6645cfc22a8",
           "review": {
             "status": "checked",
@@ -1244,7 +1255,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group08",
@@ -1261,7 +1273,7 @@
           ],
           "submitted_at": "2026-12-21T11:32:55+03:00",
           "checked_at": "2026-12-22T16:09:03.964500+00:00",
-          "fingerprint": "ac3d62031cf4e86599f81c2521fdc6ada1a6f00f90a838e08e06744ab7e53767",
+          "fingerprint": "md:er.md:482fbaaa122a17eeaf71899b2ae14d538c651dad",
           "commit": "f5511000e9c02d52a09fc683805dd6645cfc22a8",
           "review": {
             "status": "checked",
@@ -1271,7 +1283,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group08",
@@ -1289,7 +1302,7 @@
           ],
           "submitted_at": "2026-12-22T13:13:36+03:00",
           "checked_at": "2026-12-22T16:09:26.855998+00:00",
-          "fingerprint": "2f671445bd3bfebc261ad55c83cfd8c6e14eb81d35f16a041be66e49cac73bfb",
+          "fingerprint": "md:system_sequence.md:b76832b4ab2f9648d9a9b4c922bd0c2787b3dadd",
           "commit": "f5511000e9c02d52a09fc683805dd6645cfc22a8",
           "review": {
             "status": "checked",
@@ -1301,7 +1314,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group08",
@@ -1319,7 +1333,7 @@
           ],
           "submitted_at": "2026-12-22T13:14:00+03:00",
           "checked_at": "2026-12-22T16:09:47.339055+00:00",
-          "fingerprint": "ce94315e543a887cf5647ff20e44f82ad52209948ae3983ecfaa1f33fc8da746",
+          "fingerprint": "md:class_sequence.md:f7dd204abbee15effe847fc8d9693e773758f7e0",
           "commit": "f5511000e9c02d52a09fc683805dd6645cfc22a8",
           "review": {
             "status": "checked",
@@ -1331,7 +1345,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group08",
@@ -1357,7 +1372,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "grade_5"
         },
         {
           "group_id": "group08",
@@ -1389,7 +1405,8 @@
             "application_source_present": true,
             "video_report_present": true,
             "code_style_consistent": true
-          }
+          },
+          "skip_reason": "unchanged"
         }
       ]
     }

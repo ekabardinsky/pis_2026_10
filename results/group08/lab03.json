@@ -14,7 +14,7 @@
   ],
   "submitted_at": "2026-12-22T13:13:36+03:00",
   "checked_at": "2026-12-22T16:09:26.855998+00:00",
-  "fingerprint": "2f671445bd3bfebc261ad55c83cfd8c6e14eb81d35f16a041be66e49cac73bfb",
+  "fingerprint": "md:system_sequence.md:b76832b4ab2f9648d9a9b4c922bd0c2787b3dadd",
   "commit": "f5511000e9c02d52a09fc683805dd6645cfc22a8",
   "review": {
     "status": "checked",
@@ -26,5 +26,6 @@
     "application_source_present": false,
     "video_report_present": false,
     "code_style_consistent": false
-  }
+  },
+  "skip_reason": "unchanged"
 }
