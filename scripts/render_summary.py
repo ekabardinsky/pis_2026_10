@@ -3,8 +3,8 @@
 
 Запуск: python3 scripts/render_summary.py
 Команды и сроки берутся из groups.json/labs.json, оценки — из aggregated.json.
-Автомат возможен, когда оценены все обязательные работы и за lab06 получено
-не менее 3. Оценка за lab06 ограничивает автомат сверху.
+Рекомендуемая оценка рассчитывается, когда оценены все обязательные работы и за lab06 получено
+не менее 3. Рекомендуемая оценка не может быть выше оценки за lab06.
 """
 
 import argparse
@@ -32,7 +32,7 @@ def valid_grade(result):
 def render_summary(groups, labs, aggregate, zone):
     results = {group["id"]: {lab["lab_id"]: lab for lab in group["labs"]}
                for group in aggregate["groups"]}
-    headers = ["Группа", "Автомат", "Текущий средний", "Оценено"]
+    headers = ["Группа", "Рекомендуемая оценка", "Текущий средний", "Оценено"]
     for lab in labs:
         deadline = datetime.fromisoformat(lab["deadline"]).astimezone(zone).strftime("%d.%m.%Y %H:%M")
         headers.append(f"{cell(lab['id'])}: {cell(lab['title'])}<br>до {deadline}")
@@ -41,8 +41,8 @@ def render_summary(groups, labs, aggregate, zone):
     updated = datetime.fromisoformat(updated).astimezone(zone).strftime("%d.%m.%Y %H:%M:%S") if updated else "—"
     lines = ["# Результаты лабораторных работ по ПИС", "",
              f"Данные проверок обновлены: {updated}. Часовой пояс: {zone.key}.", "",
-             "Для автомата нужно получить оценки за все обязательные работы и сдать приложение (lab06) минимум на 3. "
-             "Средний балл округляется вниз. Если оценка за приложение ниже, автомат равен оценке за приложение.", "",
+             "Рекомендуемая оценка рассчитывается, если оценены все обязательные работы и за приложение (lab06) получено не меньше 3. "
+             "Средний балл округляется вниз. Если оценка за приложение ниже округлённого среднего, она становится рекомендуемой оценкой.", "",
              "Текущий средний учитывает только оценённые обязательные работы. Несданные работы не считаются нулями. "
              "Штрафы за просрочку уже включены в оценки. Оценки предварительные, окончательное решение принимает преподаватель.", "",
              "Чтобы узнать, что исправить, нажмите «Открыть отчёт и замечания» под оценкой или статусом лабораторной. "
@@ -54,11 +54,11 @@ def render_summary(groups, labs, aggregate, zone):
         grades = [grade for lab in required
                   if (grade := valid_grade(group_results.get(lab["id"], {}))) is not None]
         app_grade = valid_grade(group_results.get("lab06", {}))
-        automatic = "—"
+        recommended_grade = "—"
         if grades and len(grades) == len(required) and app_grade is not None and app_grade >= 3:
-            automatic = str(min(sum(grades) // len(grades), app_grade))
+            recommended_grade = str(min(sum(grades) // len(grades), app_grade))
         average = f"{sum(grades) / len(grades):.2f}" if grades else "—"
-        row = [cell(group["name"]), automatic, average, f"{len(grades)}/{len(required)}"]
+        row = [cell(group["name"]), recommended_grade, average, f"{len(grades)}/{len(required)}"]
         comments = []
         for lab in labs:
             result = group_results.get(lab["id"])
