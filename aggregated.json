@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:14:03.170765+00:00",
+  "generated_at": "2026-12-30T12:04:58.048954+00:00",
   "groups": [
     {
       "id": "group01",
@@ -849,7 +849,8 @@
             "application_source_present": false,
             "video_report_present": false,
             "code_style_consistent": false
-          }
+          },
+          "skip_reason": "unchanged"
         },
         {
           "group_id": "group05",
@@ -882,7 +883,8 @@
             "application_source_present": true,
             "video_report_present": true,
             "code_style_consistent": true
-          }
+          },
+          "skip_reason": "unchanged"
         }
       ]
     },
